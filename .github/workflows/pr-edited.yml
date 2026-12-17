@@ -1,12 +1,12 @@
-name: Post edit comment
+name: Post PR edited comment
 on:
   pull_request:
-    types: [edited]
+    types: [synchronize]
 permissions:
   pull-requests: write
 jobs:
-  welcome:
-    name: Post edit comment
+  edited:
+    name: Post PR edited comment
     runs-on: ubuntu-latest
     steps:
       - run: gh pr comment "$PR_URL" --body "Your PR has been edited!"
